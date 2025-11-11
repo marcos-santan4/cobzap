@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cobzap-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cobzap_user
+      POSTGRES_PASSWORD: cobzap_password
+      POSTGRES_DB: cobzap
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cobzap-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cobzap-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: cobzap_user
+      DB_PASSWORD: cobzap_password
+      DB_DATABASE: cobzap
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-in-production}
+      JWT_EXPIRATION: 7d
+      PORT: 3001
+      NODE_ENV: production
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/whatsapp-sessions:/app/whatsapp-sessions
+    networks:
+      - cobzap-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cobzap-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - cobzap-network
+
+volumes:
+  postgres_data:
+
+networks:
+  cobzap-network:
+    driver: bridge
+
+
+

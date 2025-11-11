@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production
+build/
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# WhatsApp sessions
+whatsapp-sessions/
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Uploads
+uploads/
+
+# Database
+*.db
+*.sqlite
+
+# Config
+config-teste.json
+
+
+
